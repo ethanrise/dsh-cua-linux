@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.3.1
+
+### DSH Desktop 0.17.0 compatibility
+
+- Allow the bundled `@deepseek-ai/dsh-tools@0.3.0-rc.4` runtime during plugin installation. Retain the existing 0.1.x and 0.2.x ranges.
+- Add a regression test for the runtime version check. No desktop tool behavior changes.
+
 ## 0.3.0
 
 ### X11 desktop overlays
@@ -85,7 +92,14 @@ kept for the maintainer's record; the public history starts at `0.1.0`.
 - Every model-facing string (verification verdicts, action results, error paths, probe
   report) is English. Tool descriptions stay Chinese, matching other plugins in this list.
 
-#### 0.3.0 — verification quality
+#### 0.3.1
+
+### DSH Desktop 0.17.0 compatibility
+
+- Allow the bundled `@deepseek-ai/dsh-tools@0.3.0-rc.4` runtime during plugin installation. Retain the existing 0.1.x and 0.2.x ranges.
+- Add a regression test for the runtime version check. No desktop tool behavior changes.
+
+## 0.3.0 — verification quality
 
 - Region-based verification, noise baseline, signal-to-noise decision.
 - Fixed: the `✓` prefix was printed twice for browser-side verdicts.

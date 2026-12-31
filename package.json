@@ -1,6 +1,6 @@
 {
   "name": "dsh-cua-linux",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Linux (X11/XWayland) computer-use backend for DeepSeek Harness: window enumeration, screenshots, XTEST input injection, and a CDP channel for Chromium.",
   "type": "module",
   "main": "index.js",
@@ -37,7 +37,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || 0.3.0-rc.4"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-tools": {
@@ -60,5 +60,8 @@
   "homepage": "https://github.com/ethanrise/dsh-cua-linux",
   "bugs": {
     "url": "https://github.com/ethanrise/dsh-cua-linux/issues"
+  },
+  "devDependencies": {
+    "semver": "^7.8.6"
   }
 }
