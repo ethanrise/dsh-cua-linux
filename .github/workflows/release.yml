@@ -5,7 +5,7 @@ name: release
 #   latest/download/ 只解析 latest，文件名照字面取，带版本号会在下次发版后 404。
 on:
   push:
-    branches: ['release/0.3.1']
+    tags: ['v*']
 
 permissions:
   contents: write   # 建 Release、传资产
@@ -18,8 +18,6 @@ jobs:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: 646133526082c20ae53ee30e7ca6ab5c332d1026
 
       - uses: actions/setup-node@v4
         with:
@@ -28,7 +26,7 @@ jobs:
 
       - name: Tag must match package.json
         run: |
-          tag="0.3.1"
+          tag="${GITHUB_REF_NAME#v}"
           pkg="$(node -p "require('./package.json').version")"
           if [ "$tag" != "$pkg" ]; then
             echo "::error::tag v$tag does not match package.json $pkg"
@@ -42,7 +40,7 @@ jobs:
       - run: npm test
 
       - name: Prepare release notes
-        run: node scripts/release-notes.mjs v0.3.1 > "${RUNNER_TEMP}/dsh-release-notes.md"
+        run: node scripts/release-notes.mjs "$GITHUB_REF_NAME" > "${RUNNER_TEMP}/dsh-release-notes.md"
 
       - name: Pack
         run: |
@@ -54,9 +52,6 @@ jobs:
       # 幂等：版本已在 registry 上就跳过，重推 tag 不会因 E403 整条失败。
       # continue-on-error：npm 出问题不该阻断 GitHub Release（资产才是主要安装路径），
       # 最终是否算失败由最后一步的严格核对决定。
-      - name: Tag the verified commit
-        run: git push origin HEAD:refs/tags/v0.3.1
-
       - name: Publish to npm
         id: npm_publish
         if: env.NPM_TOKEN != ''
@@ -84,8 +79,6 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.1
-          target_commitish: 646133526082c20ae53ee30e7ca6ab5c332d1026
           files: dsh-cua-linux.tgz
           body_path: ${{ runner.temp }}/dsh-release-notes.md
           generate_release_notes: true
